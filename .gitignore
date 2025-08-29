@@ -1,0 +1,10 @@
+data/
+*.sql
+
+dist/
+build/
+
+node_modules/
+.env
+
+/generated/prisma

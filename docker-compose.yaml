@@ -1,0 +1,27 @@
+services: 
+  db:
+    restart: always
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: web_service_class
+      MYSQL_USER: fslab
+      MYSQL_PASSWORD: fslab
+      MYSQL_ROOT_PASSWORD: fslab
+    expose:
+      - "3306"
+    ports: 
+      - "5001:3306"
+    volumes: 
+      - "./data:/var/lib/mysql"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    environment: 
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: fslab
+    ports: 
+      - '8015:80'
+
+volumes:
+  data:

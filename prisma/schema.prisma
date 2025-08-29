@@ -1,0 +1,14 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = "mysql://fslab:fslab@localhost:5001/web_service_class"
+}
+
+model users{ 
+  id Int @id @default(autoincrement())
+  name String @db.Varchar(120)
+}
